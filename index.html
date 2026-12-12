@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualize Your Budget </title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">== PERSONAL FINANCE ==</p>
+        <h1>My Expense Tracker</h1>
+        <p class="subtitle"> Where does my money go?? T^T</p>
+      </div>
+      <button class="theme-button" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+    </header>
+
+    <section class="balance-card">
+      <div>
+        <p class="card-label">TOTAL BALANCE</p>
+        <h2 id="totalBalance">Rp0</h2>
+        <p class="balance-note">Total expenses recorded</p>
+      </div>
+      <div class="balance-icon">↗</div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <span class="summary-icon food-icon">●</span>
+        <div><p>This month</p><h3 id="monthlyTotal">Rp0</h3></div>
+      </article>
+      <article class="summary-card">
+        <span class="summary-icon count-icon">▤</span>
+        <div><p>Transactions</p><h3 id="transactionCount">0</h3></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">NEW ENTRY</p><h2>Add transaction</h2></div>
+        </div>
+        <form id="transactionForm">
+          <label for="itemName">Item name</label>
+          <input id="itemName" name="itemName" type="text" placeholder="e.g. Lunch" maxlength="60" required>
+
+          <label for="amount">Amount (Rp)</label>
+          <input id="amount" name="amount" type="number" min="1" step="1" placeholder="e.g. 25000" required>
+
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+
+          <div class="custom-category">
+            <input id="newCategory" type="text" placeholder="Add a category" maxlength="24" aria-label="New category">
+            <button id="addCategory" class="small-button" type="button">Add</button>
+          </div>
+
+          <button class="primary-button" type="submit">Add transaction <span>＋</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h2>Spending by category</h2></div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="spendingChart" aria-label="Spending by category pie chart"></canvas>
+          <p class="empty-chart" id="emptyChart">Your spending chart will appear here.</p>
+        </div>
+        <div id="chartLegend" class="chart-legend"></div>
+      </div>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="section-heading transaction-heading">
+        <div><p class="eyebrow">ACTIVITY</p><h2>Transactions</h2></div>
+        <div class="list-controls">
+          <select id="sortBy" aria-label="Sort transactions">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="amount-high">Amount: high to low</option>
+            <option value="amount-low">Amount: low to high</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+      </div>
+      <div id="transactionList" class="transaction-list">
+        <div class="empty-state">
+          <span>＋</span>
+          <p>No transactions yet</p>
+          <small>Add your first expense to get started.</small>
+        </div>
+      </div>
+    </section>
+    <footer>Made to keep everyday spending simple.</footer>
+  </main>
+</body>
+</html>
